@@ -1046,7 +1046,10 @@ const store = {
   },
 };
 function readCookie(e) {
-  const t = document.cookie.match(new RegExp("(?:^|; )" + e + "=([^;]*)"));
+  let t;
+  try {
+    t = document.cookie.match(new RegExp("(?:^|; )" + e + "=([^;]*)"));
+  } catch (e) {} // Some phones block cookies for opened files
   if (!t) return null;
   try {
     return decodeURIComponent(t[1]);
